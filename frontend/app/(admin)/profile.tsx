@@ -5,15 +5,12 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { theme } from "../../src/theme";
 import { useAuth } from "../../src/auth";
-import { confirmAsync } from "../../src/confirm";
 
 export default function AdminProfile() {
   const { user, logout } = useAuth();
   const router = useRouter();
 
   async function doLogout() {
-    const ok = await confirmAsync("Sign out?", "You'll need to sign in again.", "Sign Out", true);
-    if (!ok) return;
     await logout();
     router.replace("/login");
   }

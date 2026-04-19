@@ -1,54 +1,35 @@
 import React, { useState } from "react";
-import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
+import {
+  View, Text, StyleSheet, TouchableOpacity, Alert, Modal, ActivityIndicator,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { theme } from "../../src/theme";
 import { useAuth } from "../../src/auth";
 import { api, formatError } from "../../src/api";
-import { confirmAsync } from "../../src/confirm";
 
 export default function Profile() {
   const { user, logout } = useAuth();
   const router = useRouter();
+  const [deleteModal, setDeleteModal] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
   async function doLogout() {
-    const ok = await confirmAsync("Sign out?", "You'll need to sign in again.", "Sign Out", true);
-    if (!ok) return;
     await logout();
     router.replace("/login");
   }
 
-  async function confirmDeleteAccount() {
-    const step1 = await confirmAsync(
-      "Delete your account?",
-      "This permanently deletes your profile, all your ads, reports you submitted, and block list. This cannot be undone.",
-      "Delete Forever",
-      true,
-    );
-    if (!step1) return;
-    const step2 = await confirmAsync(
-      "Are you absolutely sure?",
-      "Final confirmation. All your data will be erased immediately.",
-      "Yes, delete",
-      true,
-    );
-    if (!step2) return;
-    deleteAccount();
-  }
-
-  async function deleteAccount() {
+  async function doDelete() {
     setDeleting(true);
     try {
       await api.delete("/auth/me");
+      setDeleteModal(false);
       await logout();
-      Alert.alert("Account deleted", "Your account and all data have been permanently removed.");
       router.replace("/login");
     } catch (e) {
-      Alert.alert("Failed", formatError(e));
-    } finally {
       setDeleting(false);
+      Alert.alert("Failed", formatError(e));
     }
   }
 
@@ -84,11 +65,7 @@ export default function Profile() {
 
         <View style={styles.divider} />
 
-        <TouchableOpacity
-          testID="logout-btn"
-          style={styles.rowBtn}
-          onPress={doLogout}
-        >
+        <TouchableOpacity testID="logout-btn" style={styles.rowBtn} onPress={doLogout}>
           <View style={styles.rowLeft}>
             <Ionicons name="log-out-outline" size={22} color={theme.colors.text} />
             <Text style={styles.rowText}>Sign Out</Text>
@@ -101,26 +78,65 @@ export default function Profile() {
         <TouchableOpacity
           testID="delete-account-btn"
           style={styles.rowBtn}
-          onPress={confirmDeleteAccount}
-          disabled={deleting}
+          onPress={() => setDeleteModal(true)}
         >
           <View style={styles.rowLeft}>
             <Ionicons name="trash-outline" size={22} color={theme.colors.dangerText} />
-            <Text style={[styles.rowText, { color: theme.colors.dangerText }]}>
-              {deleting ? "Deleting..." : "Delete My Account"}
-            </Text>
+            <Text style={[styles.rowText, { color: theme.colors.dangerText }]}>Delete My Account</Text>
           </View>
           <Ionicons name="chevron-forward" size={18} color={theme.colors.dangerText} />
         </TouchableOpacity>
       </View>
       <Text style={styles.dangerHint}>
-        Deleting your account permanently removes your profile, ads, and activity from the app.
+        Deleting your account permanently removes your profile, ads, and activity.
       </Text>
 
       <View style={styles.footer}>
         <Text style={styles.footerTxt}>NewTown Colony Connect Business App</Text>
         <Text style={styles.footerMuted}>v1.0.0</Text>
       </View>
+
+      <Modal
+        visible={deleteModal}
+        transparent
+        animationType="fade"
+        onRequestClose={() => !deleting && setDeleteModal(false)}
+      >
+        <View style={styles.modalBg}>
+          <View style={styles.modalCard}>
+            <View style={styles.modalIcon}>
+              <Ionicons name="warning" size={32} color={theme.colors.dangerText} />
+            </View>
+            <Text style={styles.modalTitle}>Delete your account?</Text>
+            <Text style={styles.modalMsg}>
+              This permanently deletes your profile, all your ads, reports, and block list.
+              This action cannot be undone.
+            </Text>
+            <View style={styles.modalBtns}>
+              <TouchableOpacity
+                testID="cancel-delete-btn"
+                style={[styles.modalBtn, styles.cancelBtn]}
+                onPress={() => setDeleteModal(false)}
+                disabled={deleting}
+              >
+                <Text style={styles.cancelText}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                testID="confirm-delete-btn"
+                style={[styles.modalBtn, styles.deleteBtn]}
+                onPress={doDelete}
+                disabled={deleting}
+              >
+                {deleting ? (
+                  <ActivityIndicator color={theme.colors.textInverse} size="small" />
+                ) : (
+                  <Text style={styles.deleteText}>Delete Forever</Text>
+                )}
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -163,4 +179,23 @@ const styles = StyleSheet.create({
   footer: { alignItems: "center", marginTop: "auto", paddingBottom: theme.spacing.lg },
   footerTxt: { fontSize: 13, color: theme.colors.textSecondary, fontWeight: "600" },
   footerMuted: { fontSize: 11, color: theme.colors.textDisabled, marginTop: 4 },
+  modalBg: { flex: 1, backgroundColor: "rgba(0,0,0,0.5)", justifyContent: "center", alignItems: "center", padding: 24 },
+  modalCard: {
+    backgroundColor: theme.colors.card, borderRadius: theme.radius.lg,
+    padding: theme.spacing.lg, maxWidth: 340, width: "100%", alignItems: "center",
+  },
+  modalIcon: {
+    width: 60, height: 60, borderRadius: 30,
+    backgroundColor: theme.colors.dangerBg,
+    alignItems: "center", justifyContent: "center",
+    marginBottom: 16,
+  },
+  modalTitle: { fontSize: 20, fontWeight: "700", color: theme.colors.text, textAlign: "center" },
+  modalMsg: { fontSize: 13, color: theme.colors.textSecondary, textAlign: "center", marginTop: 10, lineHeight: 19 },
+  modalBtns: { flexDirection: "row", gap: 10, marginTop: 20, width: "100%" },
+  modalBtn: { flex: 1, paddingVertical: 12, borderRadius: theme.radius.full, alignItems: "center" },
+  cancelBtn: { backgroundColor: theme.colors.bgAlt },
+  cancelText: { color: theme.colors.text, fontWeight: "700" },
+  deleteBtn: { backgroundColor: theme.colors.dangerText },
+  deleteText: { color: theme.colors.textInverse, fontWeight: "700" },
 });
