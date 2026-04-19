@@ -1,25 +1,21 @@
 import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { theme } from "../../src/theme";
 import { useAuth } from "../../src/auth";
+import { confirmAsync } from "../../src/confirm";
 
 export default function AdminProfile() {
   const { user, logout } = useAuth();
   const router = useRouter();
 
   async function doLogout() {
-    Alert.alert("Sign out?", "You'll need to sign in again.", [
-      { text: "Cancel", style: "cancel" },
-      {
-        text: "Sign Out", style: "destructive", onPress: async () => {
-          await logout();
-          router.replace("/login");
-        },
-      },
-    ]);
+    const ok = await confirmAsync("Sign out?", "You'll need to sign in again.", "Sign Out", true);
+    if (!ok) return;
+    await logout();
+    router.replace("/login");
   }
 
   return (

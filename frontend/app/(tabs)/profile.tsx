@@ -6,6 +6,7 @@ import { useRouter } from "expo-router";
 import { theme } from "../../src/theme";
 import { useAuth } from "../../src/auth";
 import { api, formatError } from "../../src/api";
+import { confirmAsync } from "../../src/confirm";
 
 export default function Profile() {
   const { user, logout } = useAuth();
@@ -13,39 +14,28 @@ export default function Profile() {
   const [deleting, setDeleting] = useState(false);
 
   async function doLogout() {
-    Alert.alert("Sign out?", "You'll need to sign in again.", [
-      { text: "Cancel", style: "cancel" },
-      {
-        text: "Sign Out", style: "destructive", onPress: async () => {
-          await logout();
-          router.replace("/login");
-        },
-      },
-    ]);
+    const ok = await confirmAsync("Sign out?", "You'll need to sign in again.", "Sign Out", true);
+    if (!ok) return;
+    await logout();
+    router.replace("/login");
   }
 
-  function confirmDeleteAccount() {
-    Alert.alert(
+  async function confirmDeleteAccount() {
+    const step1 = await confirmAsync(
       "Delete your account?",
       "This permanently deletes your profile, all your ads, reports you submitted, and block list. This cannot be undone.",
-      [
-        { text: "Cancel", style: "cancel" },
-        {
-          text: "Delete Forever",
-          style: "destructive",
-          onPress: () => {
-            Alert.alert(
-              "Are you absolutely sure?",
-              "Final confirmation. All your data will be erased immediately.",
-              [
-                { text: "Cancel", style: "cancel" },
-                { text: "Yes, delete", style: "destructive", onPress: deleteAccount },
-              ]
-            );
-          },
-        },
-      ]
+      "Delete Forever",
+      true,
     );
+    if (!step1) return;
+    const step2 = await confirmAsync(
+      "Are you absolutely sure?",
+      "Final confirmation. All your data will be erased immediately.",
+      "Yes, delete",
+      true,
+    );
+    if (!step2) return;
+    deleteAccount();
   }
 
   async function deleteAccount() {
