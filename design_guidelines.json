@@ -1,0 +1,140 @@
+{
+  "theme": "light",
+  "archetype": "Organic & Earthy",
+  "colors": {
+    "primary": "#4A5D4E",
+    "secondary": "#8A7968",
+    "background": "#F7F5F0",
+    "surface": "#FFFFFF",
+    "textPrimary": "#2C2C2A",
+    "textSecondary": "#6B6B66",
+    "border": "#E3E1DC",
+    "accent": "#D4A373",
+    "error": "#B35A55",
+    "success": "#5C7A60",
+    "tabBarActive": "#4A5D4E",
+    "tabBarInactive": "#A3A39E"
+  },
+  "typography": {
+    "libraries_required": [
+      "@expo-google-fonts/cormorant-garamond",
+      "@expo-google-fonts/manrope"
+    ],
+    "families": {
+      "heading": "CormorantGaramond_600SemiBold",
+      "quote": "CormorantGaramond_400Regular_Italic",
+      "body": "Manrope_400Regular",
+      "bodyBold": "Manrope_600SemiBold",
+      "caption": "Manrope_400Regular"
+    },
+    "sizes": {
+      "h1": 36,
+      "h2": 28,
+      "h3": 22,
+      "body": 16,
+      "caption": 14,
+      "quote": 24
+    },
+    "lineHeights": {
+      "heading": 1.2,
+      "quote": 1.4,
+      "body": 1.6
+    },
+    "letterSpacing": {
+      "heading": -0.5,
+      "quote": 0,
+      "body": 0.2
+    }
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "xxl": 48
+  },
+  "components": {
+    "Card": {
+      "backgroundColor": "#FFFFFF",
+      "borderRadius": 16,
+      "padding": 24,
+      "borderWidth": 1,
+      "borderColor": "#E3E1DC",
+      "shadowColor": "#000000",
+      "shadowOffset": { "width": 0, "height": 4 },
+      "shadowOpacity": 0.05,
+      "shadowRadius": 12,
+      "elevation": 2
+    },
+    "Button": {
+      "primary": {
+        "backgroundColor": "#4A5D4E",
+        "borderRadius": 12,
+        "paddingVertical": 16,
+        "paddingHorizontal": 24,
+        "alignItems": "center"
+      },
+      "secondary": {
+        "backgroundColor": "transparent",
+        "borderWidth": 1,
+        "borderColor": "#4A5D4E",
+        "borderRadius": 12,
+        "paddingVertical": 16,
+        "paddingHorizontal": 24,
+        "alignItems": "center"
+      }
+    },
+    "Input": {
+      "backgroundColor": "#FFFFFF",
+      "borderWidth": 1,
+      "borderColor": "#E3E1DC",
+      "borderRadius": 12,
+      "padding": 16,
+      "fontSize": 16,
+      "color": "#2C2C2A"
+    },
+    "QuoteItem": {
+      "paddingVertical": 32,
+      "paddingHorizontal": 24,
+      "borderBottomWidth": 1,
+      "borderBottomColor": "#E3E1DC"
+    },
+    "PersonalityListItem": {
+      "flexDirection": "row",
+      "alignItems": "center",
+      "paddingVertical": 16,
+      "paddingHorizontal": 20,
+      "backgroundColor": "#FFFFFF",
+      "borderRadius": 16,
+      "marginBottom": 12,
+      "borderWidth": 1,
+      "borderColor": "#E3E1DC"
+    }
+  },
+  "media": {
+    "icons_library": "@expo/vector-icons/Feather",
+    "image_urls": {
+      "background_texture": {
+        "url": "https://images.unsplash.com/photo-1737276746515-19ea864a6b80?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMG1pbmltYWxpc3QlMjBwYXBlciUyMHRleHR1cmV8ZW58MHx8fHwxNzc2NjA1MDc3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Textured off-white background with subtle vertical lines, used for app main background or quote card background to give a paper feel."
+      },
+      "nature_accent": {
+        "url": "https://images.unsplash.com/photo-1617183478585-c1000667ac73?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwxfHxlbGVnYW50JTIwbmF0dXJlJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NzY2MDUwNzd8MA&ixlib=rb-4.1.0&q=85",
+        "description": "White cherry blossom for elegant empty states or welcome screen."
+      },
+      "author_placeholder": {
+        "url": "https://images.pexels.com/photos/10923321/pexels-photo-10923321.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Bust of Edgar Allan Poe to use as a placeholder for famous personality avatars if no actual photo is uploaded."
+      }
+    }
+  },
+  "layout_instructions": {
+    "Navigation": "Use a bottom Tab Navigator for Home (Personalities), Feedback, and Profile/Admin. Make the tab bar background white with subtle top border.",
+    "Home_Screen": "Show a large elegant heading 'Famous Quotes'. Below it, a list or grid of PersonalityCards. Cards should have a subtle background or the author placeholder image as an avatar.",
+    "Quotes_Screen": "When a personality is tapped, transition to a screen showing their name as header. The quotes should be presented in a scrolling list of QuoteItems. Use the 'quote' font family (Cormorant Garamond Italic) with a large text size (24px). Consider placing a huge decorative quotation mark ('\"') absolutely positioned in the background of each quote with very low opacity (e.g., color: #4A5D4E, opacity: 0.05, size: 100px).",
+    "Feedback_Screen": "A simple form with a large Text Input to suggest new personalities, using the Input component styles. A primary button to submit.",
+    "Admin_Screen": "Accessible only to admin users. Include a section for 'Bulk Upload (Excel)', 'Add Single Quote', and lists to manage/delete personalities and feedback. Use red (#B35A55) for delete buttons.",
+    "Testing_Attributes": "Ensure testID attributes are added to all interactive elements for React Native testing (e.g., testID='login-button')."
+  }
+}
