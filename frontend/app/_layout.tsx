@@ -16,7 +16,6 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="(admin)" />
           <Stack.Screen name="create-ad" options={{ presentation: "modal" }} />
-          <Stack.Screen name="service/[id]" />
         </Stack>
       </AuthProvider>
     </SafeAreaProvider>
