@@ -54,7 +54,7 @@ export default function Profile() {
       </View>
 
       <View style={styles.footer}>
-        <Text style={styles.footerTxt}>Newtown Residents Service App</Text>
+        <Text style={styles.footerTxt}>Newtown Residents Business App</Text>
         <Text style={styles.footerMuted}>v1.0.0</Text>
       </View>
     </SafeAreaView>

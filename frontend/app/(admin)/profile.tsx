@@ -50,7 +50,7 @@ export default function AdminProfile() {
       </View>
 
       <View style={styles.footer}>
-        <Text style={styles.footerTxt}>Newtown Residents Service App</Text>
+        <Text style={styles.footerTxt}>Newtown Residents Business App</Text>
         <Text style={styles.footerMuted}>Admin Panel · v1.0.0</Text>
       </View>
     </SafeAreaView>

@@ -47,7 +47,7 @@ export default function Login() {
               <Ionicons name="home" size={28} color={theme.colors.textInverse} />
             </View>
             <Text style={styles.brand}>Newtown</Text>
-            <Text style={styles.brandSub}>Residents Service App</Text>
+            <Text style={styles.brandSub}>Residents Business App</Text>
           </View>
 
           <View style={styles.card}>

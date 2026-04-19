@@ -22,7 +22,7 @@ mongo_url = os.environ["MONGO_URL"]
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ["DB_NAME"]]
 
-app = FastAPI(title="Newtown Residents Service App")
+app = FastAPI(title="Newtown Residents Business App")
 api_router = APIRouter(prefix="/api")
 
 JWT_ALGORITHM = "HS256"
@@ -412,7 +412,7 @@ async def admin_mark_read(message_id: str, admin: dict = Depends(require_admin))
 # --- Root ---
 @api_router.get("/")
 async def root():
-    return {"app": "Newtown Residents Service App", "status": "ok"}
+    return {"app": "Newtown Residents Business App", "status": "ok"}
 
 
 app.include_router(api_router)
