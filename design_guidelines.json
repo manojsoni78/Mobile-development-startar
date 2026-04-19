@@ -1,0 +1,158 @@
+{
+  "project_name": "Newtown Residents Service App",
+  "theme": "Light",
+  "archetype": "Archetype 1: Organic & Earthy",
+  "colors": {
+    "background": {
+      "main": "#F9F6F0",
+      "card": "#FFFFFF",
+      "alt": "#E5E0D8"
+    },
+    "primary": {
+      "main": "#2C4A3B",
+      "light": "#4A7059",
+      "dark": "#1B3025"
+    },
+    "secondary": {
+      "main": "#C85A40",
+      "light": "#DF765D",
+      "dark": "#A0422B"
+    },
+    "text": {
+      "primary": "#1C1C1C",
+      "secondary": "#5C5C5C",
+      "disabled": "#9E9E9E",
+      "inverse": "#FFFFFF"
+    },
+    "status": {
+      "success": "#3E7B5B",
+      "warning": "#E89B2D",
+      "error": "#D33F3F",
+      "info": "#4B7CB2"
+    },
+    "border": "#E2DFD8"
+  },
+  "typography": {
+    "font_families": {
+      "heading": "Outfit, sans-serif",
+      "body": "Work Sans, sans-serif"
+    },
+    "sizes": {
+      "h1": "32px",
+      "h2": "24px",
+      "h3": "20px",
+      "h4": "18px",
+      "body_lg": "16px",
+      "body_md": "14px",
+      "body_sm": "12px",
+      "label": "10px"
+    },
+    "weights": {
+      "light": "300",
+      "regular": "400",
+      "medium": "500",
+      "bold": "700"
+    },
+    "letter_spacing": {
+      "tight": "-0.02em",
+      "normal": "0em",
+      "wide": "0.05em",
+      "widest": "0.1em"
+    }
+  },
+  "spacing_and_layout": {
+    "padding": {
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px"
+    },
+    "border_radius": {
+      "sm": "8px",
+      "md": "12px",
+      "lg": "16px",
+      "full": "9999px"
+    },
+    "layout_rules": "Generous spacing. Cards must have internal padding (md or lg) to prevent text collision. Use a mobile-first responsive grid system. Favor soft rounded corners to enhance the approachability."
+  },
+  "shadows": {
+    "soft": "0px 4px 12px rgba(44, 74, 59, 0.08)",
+    "medium": "0px 8px 24px rgba(44, 74, 59, 0.12)",
+    "float": "0px 16px 32px rgba(44, 74, 59, 0.16)"
+  },
+  "components": {
+    "buttons": {
+      "primary": "Solid #2C4A3B background, white text, rounded-full, px-24, py-16. Minimal elevation.",
+      "secondary": "Outline border #E2DFD8, text #1C1C1C, rounded-full. Transparent background.",
+      "danger": "Soft background #FEE2E2, text #D33F3F, rounded-full. Used for 'Report' buttons."
+    },
+    "cards": {
+      "service_ad": "White background (#FFFFFF), rounded-lg (16px), soft shadow. Layout: Image/Video top (max height 200px), title/enterprise, society tag overlay. Bottom section: Contact info, Products list, Badges for payment terms, Report button bottom right."
+    },
+    "badges": {
+      "payment_term": "Rounded-full, px-8, py-4, text-xs. COD: Warm background (#FDF0D5) + Text (#E89B2D). Shop Visit: Light Green (#E8F2EC) + Text (#2C4A3B)."
+    },
+    "inputs": {
+      "text_field": "Border #E2DFD8, rounded-md (12px), background #FFFFFF. Focus state: Border #2C4A3B, 1px width."
+    }
+  },
+  "screens": {
+    "auth": {
+      "layout": "Centered content. Warm, earthy gradient or community image background with an off-white overlay (`rgba(249, 246, 240, 0.85)`). Simple JWT login/register forms."
+    },
+    "home_feed": {
+      "layout": "Sticky header with 'Newtown Residents' title. Vertical list of Service Cards. Add a floating action button (FAB) bottom right for 'Create Ad' (Primary color)."
+    },
+    "create_ad_form": {
+      "layout": "Long scrolling form. Generous vertical spacing (24px) between field sections (Basic Info, Products, Payment Terms, Media Upload). Media upload area should be a dashed box with a camera icon."
+    },
+    "admin_dashboard": {
+      "layout": "Top Tab Navigation (Pending, All Services, Societies, Messages, Reports). Data density is higher here: use list views rather than large cards for ease of moderation."
+    },
+    "contact_admin": {
+      "layout": "Simple focused form. 'Message Admin' text area filling 50% of the screen. Primary send button."
+    }
+  },
+  "media_urls": {
+    "food_services": [
+      {
+        "url": "https://images.unsplash.com/photo-1576733594146-cccc8bef263e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwyfHxob21lbWFkZSUyMGNha2UlMjBmb29kfGVufDB8fHx8MTc3NjYxMTE3N3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Cupcakes tray, use as placeholder for baking/food ads"
+      },
+      {
+        "url": "https://images.pexels.com/photos/12118045/pexels-photo-12118045.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Homemade cake rustic, use as placeholder for food ads"
+      }
+    ],
+    "tutoring_services": [
+      {
+        "url": "https://images.unsplash.com/photo-1758525862357-27fb39545240?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwyfHxob21lJTIwdHV0b3JpbmclMjBzdHVkZW50fGVufDB8fHx8MTc3NjYxMTE3N3ww&ixlib=rb-4.1.0&q=85",
+        "description": "Home tutoring, use as placeholder for education ads"
+      }
+    ],
+    "community_backgrounds": [
+      {
+        "url": "https://images.pexels.com/photos/5587962/pexels-photo-5587962.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Residential neighborhood, use for Auth screen background or Profile headers"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1654868537177-86c35bb6b226?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwyfHxuZWlnaGJvcmhvb2QlMjBjb21tdW5pdHklMjBsaXZpbmd8ZW58MHx8fHwxNzc2NjExMTc3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Outdoor market / community gathering, use for empty states"
+      }
+    ]
+  },
+  "icons": {
+    "library": "@expo/vector-icons / Feather or Ionicons",
+    "strategy": "Use outlined, friendly icons (e.g. Feather). Size 24px for active buttons, 16px for card meta details."
+  },
+  "instructions_to_main_agent": [
+    "CRITICAL: Add `data-testid` to ALL interactive elements (buttons, links, form inputs) using kebab-case, role-based names (e.g. `data-testid=\"report-ad-button\"`).",
+    "Use standard React Native components (`View`, `Text`, `TouchableOpacity`, `ScrollView`) styled with `StyleSheet` objects that map perfectly to the hex codes and spacings provided above.",
+    "Do NOT use pure white backgrounds everywhere; ground the app using the #F9F6F0 background and use white (#FFFFFF) only for elevated cards.",
+    "For the 5-sec video upload or image placeholder, map it using the media_urls provided. Never leave an image blank or use generic generic gray boxes.",
+    "Implement the 'Payment Terms' as visual badges (e.g., 'COD', 'Shop Visit') on the Ad Cards to make parsing information fast for the resident.",
+    "Ensure contrast ratios are AA compliant, specifically ensuring the Moss Green (#2C4A3B) and Terracotta (#C85A40) pass against the #F9F6F0 background.",
+    "Admin dashboard data mapping: Ensure swipe-to-approve/reject gestures if possible, or distinct CTA buttons for high-volume moderation."
+  ]
+}
