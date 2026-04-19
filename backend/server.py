@@ -154,13 +154,13 @@ async def logout(authorization: Optional[str] = Header(None)):
 # ============================ PERSONALITIES & QUOTES ============================
 @api_router.get("/personalities")
 async def list_personalities(user: User = Depends(get_current_user)):
-    personalities = await db.personalities.find({}, {"_id": 0}).sort("name", 1).to_list(1000)
-    result = []
-    for p in personalities:
-        count = await db.quotes.count_documents({"personality_id": p["id"]})
-        p["quote_count"] = count
-        result.append(p)
-    return result
+    pipeline = [
+        {"$lookup": {"from": "quotes", "localField": "id", "foreignField": "personality_id", "as": "_quotes"}},
+        {"$addFields": {"quote_count": {"$size": "$_quotes"}}},
+        {"$project": {"_id": 0, "_quotes": 0}},
+        {"$sort": {"name": 1}},
+    ]
+    return await db.personalities.aggregate(pipeline).to_list(1000)
 
 @api_router.get("/personalities/{personality_id}/quotes")
 async def get_quotes(personality_id: str, user: User = Depends(get_current_user)):
