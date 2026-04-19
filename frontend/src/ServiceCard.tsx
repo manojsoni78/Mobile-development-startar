@@ -27,10 +27,11 @@ function badgeStyle(term: string) {
 }
 
 export default function ServiceCard({
-  service, onReport, onCall, onPress, trailing,
+  service, onReport, onBlock, onCall, onPress, trailing,
 }: {
   service: Service;
   onReport?: () => void;
+  onBlock?: () => void;
   onCall?: () => void;
   onPress?: () => void;
   trailing?: React.ReactNode;
@@ -131,6 +132,17 @@ export default function ServiceCard({
               <Text style={styles.reportBtnText}>Report</Text>
             </TouchableOpacity>
           ) : null}
+
+          {onBlock ? (
+            <TouchableOpacity
+              testID={`block-${service.id}`}
+              style={styles.blockBtn}
+              onPress={onBlock}
+            >
+              <Ionicons name="ban-outline" size={14} color={theme.colors.textSecondary} />
+              <Text style={styles.blockBtnText}>Block</Text>
+            </TouchableOpacity>
+          ) : null}
         </View>
 
         {trailing}
@@ -210,4 +222,11 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.full,
   },
   reportBtnText: { fontSize: 12, color: theme.colors.dangerText, fontWeight: "700" },
+  blockBtn: {
+    flexDirection: "row", alignItems: "center", gap: 4,
+    backgroundColor: theme.colors.bgAlt,
+    paddingHorizontal: 12, paddingVertical: 8,
+    borderRadius: theme.radius.full,
+  },
+  blockBtnText: { fontSize: 12, color: theme.colors.textSecondary, fontWeight: "700" },
 });

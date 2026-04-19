@@ -176,6 +176,63 @@ async def me(user: dict = Depends(get_current_user)):
     return user
 
 
+@api_router.delete("/auth/me")
+async def delete_my_account(user: dict = Depends(get_current_user)):
+    """Permanently delete the current user and all their data (Google Play compliance)."""
+    uid = user["id"]
+    if user.get("role") == "admin":
+        raise HTTPException(status_code=400, detail="Admin account cannot be self-deleted")
+    # Cascade delete all user-owned data
+    await db.services.delete_many({"user_id": uid})
+    await db.reports.delete_many({"reporter_id": uid})
+    await db.blocks.delete_many({"$or": [{"blocker_id": uid}, {"blocked_user_id": uid}]})
+    await db.users.delete_one({"id": uid})
+    return {"ok": True, "deleted": True}
+
+
+# --- Blocks ---
+class BlockInput(BaseModel):
+    user_id: str
+
+
+@api_router.post("/blocks")
+async def block_user(data: BlockInput, user: dict = Depends(get_current_user)):
+    if data.user_id == user["id"]:
+        raise HTTPException(status_code=400, detail="You cannot block yourself")
+    target = await db.users.find_one({"id": data.user_id})
+    if not target:
+        raise HTTPException(status_code=404, detail="User not found")
+    existing = await db.blocks.find_one({"blocker_id": user["id"], "blocked_user_id": data.user_id})
+    if existing:
+        return {"ok": True, "already_blocked": True}
+    doc = {
+        "id": str(uuid.uuid4()),
+        "blocker_id": user["id"],
+        "blocked_user_id": data.user_id,
+        "blocked_name": target.get("name", ""),
+        "created_at": now_utc(),
+    }
+    await db.blocks.insert_one(doc)
+    return serialize(dict(doc))
+
+
+@api_router.delete("/blocks/{blocked_user_id}")
+async def unblock_user(blocked_user_id: str, user: dict = Depends(get_current_user)):
+    res = await db.blocks.delete_one({"blocker_id": user["id"], "blocked_user_id": blocked_user_id})
+    if res.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Block not found")
+    return {"ok": True}
+
+
+@api_router.get("/blocks")
+async def list_my_blocks(user: dict = Depends(get_current_user)):
+    items = await db.blocks.find({"blocker_id": user["id"]}, {"_id": 0}).sort("created_at", -1).to_list(500)
+    for i in items:
+        if isinstance(i.get("created_at"), datetime):
+            i["created_at"] = i["created_at"].isoformat()
+    return items
+
+
 # --- Societies ---
 @api_router.get("/societies")
 async def list_societies():
@@ -245,10 +302,24 @@ async def create_service(data: ServiceAdInput, user: dict = Depends(get_current_
 
 
 @api_router.get("/services")
-async def list_approved_services(society: Optional[str] = None):
+async def list_approved_services(society: Optional[str] = None, request: Request = None):
     q: dict = {"status": "approved"}
     if society:
         q["society"] = society
+    # Exclude services from sellers the caller has blocked (if logged in)
+    blocked_ids: list = []
+    auth_header = request.headers.get("Authorization", "") if request else ""
+    if auth_header.startswith("Bearer "):
+        try:
+            payload = jwt.decode(auth_header[7:], JWT_SECRET, algorithms=[JWT_ALGORITHM])
+            uid = payload.get("sub")
+            if uid:
+                blocks = await db.blocks.find({"blocker_id": uid}, {"_id": 0, "blocked_user_id": 1}).to_list(500)
+                blocked_ids = [b["blocked_user_id"] for b in blocks]
+        except Exception:
+            pass
+    if blocked_ids:
+        q["user_id"] = {"$nin": blocked_ids}
     items = await db.services.find(q, {"_id": 0}).sort("created_at", -1).to_list(500)
     for i in items:
         if isinstance(i.get("created_at"), datetime):
@@ -438,6 +509,7 @@ async def on_startup():
     await db.services.create_index("id", unique=True)
     await db.services.create_index("user_id")
     await db.services.create_index("status")
+    await db.blocks.create_index([("blocker_id", 1), ("blocked_user_id", 1)], unique=True)
 
     # Seed admin
     admin_email = os.environ.get("ADMIN_EMAIL", "admin@newtown.com").lower()

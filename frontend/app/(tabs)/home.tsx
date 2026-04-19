@@ -55,6 +55,26 @@ export default function Home() {
     }
   }
 
+  function blockSeller(item: any) {
+    Alert.alert(
+      `Block ${item.enterprise_name}?`,
+      "You won't see any ads from this seller anymore. You can unblock later from Profile → Blocked sellers.",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Block", style: "destructive", onPress: async () => {
+            try {
+              await api.post("/blocks", { user_id: item.user_id });
+              load();
+            } catch (e) {
+              Alert.alert("Failed", formatError(e));
+            }
+          },
+        },
+      ]
+    );
+  }
+
   function callNumber(mobile: string) {
     const url = `tel:${mobile}`;
     Linking.openURL(url).catch(() => Alert.alert("Dialer unavailable"));
@@ -133,6 +153,7 @@ export default function Home() {
             service={item}
             onCall={() => callNumber(item.mobile)}
             onReport={() => setReportFor(item)}
+            onBlock={() => blockSeller(item)}
           />
         )}
       />

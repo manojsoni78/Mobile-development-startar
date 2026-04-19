@@ -34,6 +34,16 @@ A mobile-first community marketplace app where residents of Newtown colonies can
 ## Business Enhancement Hook
 Admin can boost monetisation later by adding "Featured Ad" slots (paid via Stripe UPI) – the approval UI is already in place to flip a `featured` flag.
 
+## Google Play Compliance (Feb 2026)
+- ✅ Unique Android package: `com.newtown.colonyconnect`, `versionCode: 1`
+- ✅ In-app account deletion: `DELETE /api/auth/me` cascades user + ads + reports + blocks (Profile → "Delete My Account")
+- ✅ Admin self-delete blocked (prevents admin lockout)
+- ✅ Block seller flow: `POST/DELETE /api/blocks` + "Blocked Sellers" screen under Profile
+- ✅ Feed server-side filters ads from blocked sellers
+- ✅ Report + admin moderation + report inbox (already shipped)
+- ✅ Permission rationales set for iOS (NSPhotoLibrary/NSCamera/NSMicrophone) and Android plugin config
+- Pending for Play Console upload: Privacy Policy URL, Data Safety form declarations, feature graphic / screenshots
+
 ## Credentials
 - Admin (seeded): `admin@newtown.com` / `admin123`
 - Test resident: register via UI or API.

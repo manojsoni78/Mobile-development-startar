@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "NewTown Colony Connect Business App",
-    "slug": "newtown-residents-service-app",
+    "slug": "newtown-colony-connect-business-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -10,6 +10,8 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
+      "bundleIdentifier": "com.newtown.colonyconnect",
+      "buildNumber": "1",
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "Upload photos for your service ad",
         "NSCameraUsageDescription": "Take photos for your service ad",
@@ -17,6 +19,8 @@
       }
     },
     "android": {
+      "package": "com.newtown.colonyconnect",
+      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#F9F6F0"
@@ -39,8 +43,9 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow Newtown to access your photos to upload ad media.",
-          "cameraPermission": "Allow Newtown to access your camera to capture ad media."
+          "photosPermission": "Allow NewTown to access your photos to upload ad media.",
+          "cameraPermission": "Allow NewTown to access your camera to capture ad media.",
+          "microphonePermission": "Allow NewTown to record short videos for your ads."
         }
       ],
       [
