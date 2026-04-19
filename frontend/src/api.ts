@@ -66,6 +66,7 @@ export interface Personality {
   id: string;
   name: string;
   bio?: string;
+  category?: string;
   quote_count: number;
 }
 

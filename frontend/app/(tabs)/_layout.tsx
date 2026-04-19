@@ -25,6 +25,14 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
+        name="favourites"
+        options={{
+          title: 'Favs',
+          tabBarIcon: ({ color, size }) => <Feather name="heart" size={size} color={color} />,
+          tabBarTestID: 'tab-favs',
+        }}
+      />
+      <Tabs.Screen
         name="feedback"
         options={{
           title: 'Suggest',

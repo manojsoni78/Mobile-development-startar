@@ -38,6 +38,7 @@ class Personality(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     name: str
     bio: Optional[str] = ""
+    category: Optional[str] = "General"
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class Quote(BaseModel):
@@ -58,6 +59,7 @@ class Feedback(BaseModel):
 class AddQuoteRequest(BaseModel):
     personality_name: str
     quote_text: str
+    category: Optional[str] = "General"
 
 class FeedbackRequest(BaseModel):
     message: str
@@ -162,6 +164,11 @@ async def list_personalities(user: User = Depends(get_current_user)):
     ]
     return await db.personalities.aggregate(pipeline).to_list(1000)
 
+@api_router.get("/categories")
+async def list_categories(user: User = Depends(get_current_user)):
+    cats = await db.personalities.distinct("category")
+    return sorted([c for c in cats if c])
+
 @api_router.get("/personalities/{personality_id}/quotes")
 async def get_quotes(personality_id: str, user: User = Depends(get_current_user)):
     personality = await db.personalities.find_one({"id": personality_id}, {"_id": 0})
@@ -171,23 +178,28 @@ async def get_quotes(personality_id: str, user: User = Depends(get_current_user)
     return {"personality": personality, "quotes": quotes}
 
 # ============================ ADMIN ROUTES ============================
-async def _add_quote(personality_name: str, quote_text: str):
+async def _add_quote(personality_name: str, quote_text: str, category: str = "General"):
     name = personality_name.strip()
     text = quote_text.strip()
+    cat = (category or "General").strip() or "General"
     if not name or not text:
         return None
     p = await db.personalities.find_one({"name": name}, {"_id": 0})
     if not p:
-        p_obj = Personality(name=name)
+        p_obj = Personality(name=name, category=cat)
         p = p_obj.model_dump()
         await db.personalities.insert_one(p.copy())
+    else:
+        # Update category if personality exists with default
+        if cat and p.get("category") in (None, "", "General") and cat != "General":
+            await db.personalities.update_one({"id": p["id"]}, {"$set": {"category": cat}})
     q_obj = Quote(personality_id=p["id"], personality_name=name, text=text)
     await db.quotes.insert_one(q_obj.model_dump())
     return q_obj
 
 @api_router.post("/admin/quote")
 async def add_single_quote(req: AddQuoteRequest, admin: User = Depends(require_admin)):
-    q = await _add_quote(req.personality_name, req.quote_text)
+    q = await _add_quote(req.personality_name, req.quote_text, req.category or "General")
     if not q:
         raise HTTPException(status_code=400, detail="Invalid data")
     return {"ok": True, "quote": q.model_dump(mode="json")}
@@ -215,10 +227,11 @@ async def bulk_upload(file: UploadFile = File(...), admin: User = Depends(requir
             continue
         name = row[0]
         quote = row[1]
+        category = row[2] if len(row) >= 3 and row[2] else "General"
         if not name or not quote:
             skipped += 1
             continue
-        q = await _add_quote(str(name), str(quote))
+        q = await _add_quote(str(name), str(quote), str(category))
         if q:
             added += 1
         else:
@@ -268,26 +281,26 @@ async def delete_feedback(feedback_id: str, admin: User = Depends(require_admin)
 
 # ============================ SEED DATA ============================
 SEED_DATA = [
-    ("Mahatma Gandhi", [
+    ("Mahatma Gandhi", "Leaders", [
         "Be the change that you wish to see in the world.",
         "The weak can never forgive. Forgiveness is the attribute of the strong.",
         "An eye for an eye only ends up making the whole world blind.",
     ]),
-    ("Albert Einstein", [
+    ("Albert Einstein", "Scientists", [
         "Imagination is more important than knowledge.",
         "Life is like riding a bicycle. To keep your balance, you must keep moving.",
         "Try not to become a man of success, but rather try to become a man of value.",
     ]),
-    ("Nelson Mandela", [
+    ("Nelson Mandela", "Leaders", [
         "Education is the most powerful weapon which you can use to change the world.",
         "It always seems impossible until it's done.",
         "The greatest glory in living lies not in never falling, but in rising every time we fall.",
     ]),
-    ("A. P. J. Abdul Kalam", [
+    ("A. P. J. Abdul Kalam", "Scientists", [
         "Dream is not that which you see while sleeping it is something that does not let you sleep.",
         "If you want to shine like a sun, first burn like a sun.",
     ]),
-    ("Martin Luther King Jr.", [
+    ("Martin Luther King Jr.", "Leaders", [
         "Darkness cannot drive out darkness; only light can do that. Hate cannot drive out hate; only love can do that.",
         "The time is always right to do what is right.",
     ]),
@@ -296,9 +309,11 @@ SEED_DATA = [
 async def seed_db():
     count = await db.personalities.count_documents({})
     if count > 0:
+        # backfill categories for existing personalities if missing
+        await db.personalities.update_many({"category": {"$exists": False}}, {"$set": {"category": "General"}})
         return
-    for name, quotes in SEED_DATA:
-        p = Personality(name=name)
+    for name, category, quotes in SEED_DATA:
+        p = Personality(name=name, category=category)
         await db.personalities.insert_one(p.model_dump())
         for qt in quotes:
             q = Quote(personality_id=p.id, personality_name=name, text=qt)

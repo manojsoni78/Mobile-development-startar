@@ -16,6 +16,7 @@ export default function Admin() {
   const [loading, setLoading] = useState(true);
   const [name, setName] = useState('');
   const [quote, setQuote] = useState('');
+  const [category, setCategory] = useState('');
   const [busy, setBusy] = useState(false);
   const [uploadMsg, setUploadMsg] = useState('');
 
@@ -34,8 +35,8 @@ export default function Admin() {
     if (!name.trim() || !quote.trim()) return Alert.alert('Missing', 'Enter both fields.');
     setBusy(true);
     try {
-      await apiPost('/admin/quote', { personality_name: name, quote_text: quote });
-      setName(''); setQuote('');
+      await apiPost('/admin/quote', { personality_name: name, quote_text: quote, category: category.trim() || 'General' });
+      setName(''); setQuote(''); setCategory('');
       await load();
       Alert.alert('Added', 'Quote saved.');
     } catch (e: any) { Alert.alert('Error', e.message); }
@@ -120,6 +121,7 @@ export default function Admin() {
         <View style={styles.card}>
           <Text style={styles.sectionTitle}>Add a Quote</Text>
           <TextInput testID="admin-name-input" style={styles.input} placeholder="Personality name" placeholderTextColor={colors.textSecondary} value={name} onChangeText={setName} />
+          <TextInput testID="admin-category-input" style={styles.input} placeholder="Category (e.g. Leaders, Scientists)" placeholderTextColor={colors.textSecondary} value={category} onChangeText={setCategory} />
           <TextInput testID="admin-quote-input" style={[styles.input, { minHeight: 80 }]} placeholder="Quote text" placeholderTextColor={colors.textSecondary} value={quote} onChangeText={setQuote} multiline textAlignVertical="top" />
           <TouchableOpacity testID="admin-add-btn" style={styles.btn} onPress={addSingle} disabled={busy}>
             <Feather name="plus" size={16} color="#fff" />
@@ -130,7 +132,7 @@ export default function Admin() {
         {/* Bulk upload */}
         <View style={styles.card}>
           <Text style={styles.sectionTitle}>Bulk Upload (Excel)</Text>
-          <Text style={styles.hint}>Excel file with two columns: Personality Name | Quote</Text>
+          <Text style={styles.hint}>Excel file with two columns: Personality Name | Quote. An optional third column "Category" is supported.</Text>
           <TouchableOpacity testID="admin-upload-btn" style={styles.btnOutline} onPress={pickAndUpload} disabled={busy}>
             <Feather name="upload" size={16} color={colors.primary} />
             <Text style={styles.btnOutlineText}>Choose .xlsx file</Text>
