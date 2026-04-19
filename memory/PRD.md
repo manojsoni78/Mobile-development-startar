@@ -1,4 +1,4 @@
-# Newtown Residents Business App - PRD
+# NewTown Colony Connect Business App - PRD
 
 ## Overview
 A mobile-first community marketplace app where residents of Newtown colonies can post service ads (tuitions, home-cooked food, baking, etc.) and discover neighbourhood services. Admins moderate all ads, manage allowed societies, receive feedback, and handle abuse reports.

@@ -51,8 +51,8 @@ export default function Register() {
             <View style={styles.logoCircle}>
               <Ionicons name="home" size={28} color={theme.colors.textInverse} />
             </View>
-            <Text style={styles.brand}>Join Newtown</Text>
-            <Text style={styles.brandSub}>Your neighbourhood services, one tap away</Text>
+            <Text style={styles.brand}>Join NewTown</Text>
+            <Text style={styles.brandSub}>Colony Connect · Business App</Text>
           </View>
 
           <View style={styles.card}>

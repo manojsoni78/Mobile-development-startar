@@ -64,8 +64,8 @@ export default function Home() {
     <SafeAreaView style={styles.container} edges={["top"]}>
       <View style={styles.header}>
         <View>
-          <Text style={styles.brand}>Newtown</Text>
-          <Text style={styles.sub}>Discover neighbourhood services</Text>
+          <Text style={styles.brand}>NewTown</Text>
+          <Text style={styles.sub}>Colony Connect · Business directory</Text>
         </View>
         <TouchableOpacity
           testID="header-create-ad-btn"

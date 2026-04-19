@@ -46,8 +46,8 @@ export default function Login() {
             <View style={styles.logoCircle}>
               <Ionicons name="home" size={28} color={theme.colors.textInverse} />
             </View>
-            <Text style={styles.brand}>Newtown</Text>
-            <Text style={styles.brandSub}>Residents Business App</Text>
+            <Text style={styles.brand}>NewTown</Text>
+            <Text style={styles.brandSub}>Colony Connect Business App</Text>
           </View>
 
           <View style={styles.card}>

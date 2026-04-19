@@ -412,7 +412,7 @@ async def admin_mark_read(message_id: str, admin: dict = Depends(require_admin))
 # --- Root ---
 @api_router.get("/")
 async def root():
-    return {"app": "Newtown Residents Business App", "status": "ok"}
+    return {"app": "NewTown Colony Connect Business App", "status": "ok"}
 
 
 app.include_router(api_router)
