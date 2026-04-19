@@ -514,6 +514,8 @@ async def on_startup():
     # Seed admin
     admin_email = os.environ.get("ADMIN_EMAIL", "admin@newtown.com").lower()
     admin_password = os.environ.get("ADMIN_PASSWORD", "admin123")
+    # Remove any stale admin accounts whose email no longer matches the env
+    await db.users.delete_many({"role": "admin", "email": {"$ne": admin_email}})
     existing = await db.users.find_one({"email": admin_email})
     if existing is None:
         await db.users.insert_one({
